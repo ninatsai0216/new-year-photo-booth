@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#7f9671">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>新年大頭貼</title>
-<meta name="description" content="用手機拍一張新年大頭貼，加手繪貼紙，直接下載。">
-<meta property="og:title" content="新年大頭貼">
-<meta property="og:description" content="用手機拍一張新年大頭貼，加手繪貼紙，直接下載。">
+<title>咩咩拍貼機</title>
+<meta name="description" content="用手機拍一組手繪拍貼，加上可愛貼紙，直接下載。">
+<meta property="og:title" content="咩咩拍貼機">
+<meta property="og:description" content="用手機拍一組手繪拍貼，加上可愛貼紙，直接下載。">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Iansui&family=Chiron+GoRound+TC:wght@500;900&display=swap">
@@ -85,7 +85,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;color:#fff;backgrou
 #tray{display:grid;grid-template-rows:repeat(2,68px);grid-auto-flow:column;grid-auto-columns:68px;gap:8px;overflow-x:auto;width:100%;padding:10px 16px 6px;scrollbar-width:none}#tray::-webkit-scrollbar{display:none}
 #tray button{border:0;border-radius:14px;background:#ffffff1f;padding:4px}#tray button:active{background:#ffffff4d}#tray img{display:block;width:100%}
 #pic{flex:1;min-height:0;width:100%;overflow:auto;text-align:center;padding:4px 20px 12px}#img{width:auto;max-width:min(100%,420px);-webkit-touch-callout:default}
-#tip{flex:none;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;font-size:14px;color:#d1d1d6;padding:4px 20px 10px;text-align:center}#out .foot{flex:none;width:100%;max-width:520px;padding:4px 16px 6px;display:flex;gap:10px}#out .big{flex:1;padding:0 6px}#out .alt{background:#ffffff2e;color:#fff}
+#tip{flex:none;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text;font-size:14px;color:#d1d1d6;padding:4px 20px 10px;text-align:center}#out .foot{flex:none;width:100%;max-width:520px;padding:4px 16px 6px;display:flex;gap:10px}#out .big{flex:1;padding:0 6px}#send{display:flex;align-items:center;justify-content:center;gap:6px}#send svg{width:22px;height:22px;flex:none}#out .alt{background:#ffffff2e;color:#fff}
 .act{position:fixed;inset:auto 0 0;margin:auto auto 0;max-width:520px;background:none;color:#0a63e0;padding:8px 8px calc(10px + var(--sb))}.act[open]{animation:up .25s ease-out}@keyframes up{from{transform:translateY(100%)}}
 .act::backdrop{background:#0006}.act div{background:#f7f7f9;border-radius:14px;overflow:hidden}.act p{color:var(--sub);font-size:13px;text-align:center;padding:13px 16px}
 .act button{display:block;width:100%;min-height:56px;border:0;background:none;font-size:19px}.act div button{border-top:1px solid #0000001f}.act>button{background:#fff;border-radius:14px;font-weight:600;margin-top:8px}.act button:active{background:#e5e5ea}.act :focus-visible{outline-offset:-3px}
@@ -100,7 +100,7 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;color:#fff;backgrou
 </head>
 <body>
 <main>
-<header class="nav"><button type="button" class="tb" id="again" hidden>重來</button><h1>新年大頭貼</h1><div id="steps" hidden><button type="button" id="undo" aria-label="上一步"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button><button type="button" id="redo" aria-label="下一步"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button></div></header>
+<header class="nav"><button type="button" class="tb" id="again" hidden>重來</button><h1>咩咩拍貼機</h1><div id="steps" hidden><button type="button" id="undo" aria-label="上一步"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button><button type="button" id="redo" aria-label="下一步"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5 4 9.500 8.500 14M4.500 9.500H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button></div></header>
 <p id="msg" role="status"></p>
 <div id="strip"><div id="fit"><canvas id="cv" role="img" aria-label="大頭貼預覽"></canvas><div id="hits"></div></div></div>
 <form id="sheet">
@@ -142,8 +142,8 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;color:#fff;backgrou
 <dialog id="out" aria-label="下載圖片">
 <div class="nav"><button type="button" class="tb" id="close">繼續編輯</button><h2>完成</h2></div>
 <p id="tip">也可以長按圖片，選「儲存圖片」。</p>
-<div id="pic"><img id="img" alt="完成的新年大頭貼"></div>
-<div class="foot"><button type="button" class="big alt" id="send">分享給朋友</button><button type="button" class="big" id="dl">下載圖片</button></div>
+<div id="pic"><img id="img" alt="完成的拍貼"></div>
+<div class="foot"><button type="button" class="big alt" id="send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M8 10.500H6.500A1.500 1.500 0 0 0 5 12v7a1.500 1.500 0 0 0 1.500 1.500h11A1.500 1.500 0 0 0 19 19v-7a1.500 1.500 0 0 0-1.500-1.500H16"/></svg><span id="send-t" aria-live="polite">拷貝連結</span></button><button type="button" class="big" id="dl">下載圖片</button></div>
 </dialog>
 <dialog id="adj" aria-label="調整照片位置">
 <div class="nav"><button type="button" class="tb" id="a-no">取消</button><h2 id="a-t"></h2><button type="button" class="tb end" id="a-ok">完成</button></div>
@@ -775,13 +775,13 @@ $('dl').onclick=async()=>{const name='new-year-photo-'+today().replaceAll('.',''
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)
  }catch(e){if(e.name!=='AbortError')hint()}};
 
-/* ---------- 分享網頁給朋友（只傳連結，不傳照片） ---------- */
+/* ---------- 拷貝網頁連結給朋友（不含照片） ---------- */
 const SITE='https://ninatsai0216.github.io/new-year-photo-booth/';
-$('send').onclick=async()=>{
- const url=SITE||(location.protocol==='https:'?location.origin+location.pathname:''),text='我拍了新年大頭貼，你也來拍一張！',tip=t=>$('tip').textContent=t;
- if(!url)return tip('網頁上線後，這裡就能把連結傳給朋友。');
- if(navigator.share&&matchMedia('(any-pointer:coarse)').matches)try{await navigator.share({title:document.title,text,url});return}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text+' '+url);tip('連結複製好了，貼給朋友就能玩。')}catch{tip('把這個連結傳給朋友：'+url)}};
+let sent=0;
+$('send').onclick=async()=>{let ok=false;
+ try{await navigator.clipboard.writeText(SITE);ok=true}catch{const t=document.createElement('textarea');t.value=SITE;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';$('out').append(t);t.select();t.setSelectionRange(0,99);try{ok=document.execCommand('copy')}catch{}t.remove();$('send').focus({preventScroll:true})}
+ $('tip').textContent=ok?'連結拷貝好了，貼到 LINE 傳給朋友就能玩。':'長按這個連結拷貝，再傳給朋友：'+SITE;
+ if(ok){$('send-t').textContent='已拷貝';clearTimeout(sent);sent=setTimeout(()=>$('send-t').textContent='拷貝連結',2000)}};
 
 /* ---------- 介面 ---------- */
 const opts=(k,o)=>{$('o-'+k).innerHTML=Object.entries(o).map(([v,n])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"${S[k]===v?' checked':''}>${n.name||(Array.isArray(n)?n[0]:n)}</label>`).join('');$('o-'+k).onchange=e=>{S[k]=e.target.value;keep();ui()}};
