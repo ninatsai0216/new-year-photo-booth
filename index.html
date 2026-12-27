@@ -777,9 +777,10 @@ $('dl').onclick=async()=>{const name='new-year-photo-'+today().replaceAll('.',''
 
 /* ---------- 拷貝網頁連結給朋友（不含照片） ---------- */
 const SITE='https://ninatsai0216.github.io/new-year-photo-booth/';
+const INVITE='來拍一張新年拍貼吧！手機打開就能拍\n'+SITE;
 let sent=0;
 $('send').onclick=async()=>{let ok=false;
- try{await navigator.clipboard.writeText(SITE);ok=true}catch{const t=document.createElement('textarea');t.value=SITE;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';$('out').append(t);t.select();t.setSelectionRange(0,99);try{ok=document.execCommand('copy')}catch{}t.remove();$('send').focus({preventScroll:true})}
+ try{await navigator.clipboard.writeText(INVITE);ok=true}catch{const t=document.createElement('textarea');t.value=INVITE;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';$('out').append(t);t.select();t.setSelectionRange(0,99);try{ok=document.execCommand('copy')}catch{}t.remove();$('send').focus({preventScroll:true})}
  $('tip').textContent=ok?'連結拷貝好了，貼到 LINE 傳給朋友就能玩。':'長按這個連結拷貝，再傳給朋友：'+SITE;
  if(ok){$('send-t').textContent='已拷貝';clearTimeout(sent);sent=setTimeout(()=>$('send-t').textContent='拷貝連結',2000)}};
 
