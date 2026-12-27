@@ -499,37 +499,12 @@ Object.assign(STICK,{
  wparty:['派對帽',c=>{gouache(c,[[0,-78],[18,-34],[40,20],[58,70],[0,82],[-58,70],[-40,20],[-18,-34]],'#5b93b5',1.2);for(const[x,y,k]of[[-6,-34,'#f8e3b4'],[14,0,'#ee8fa0'],[-22,12,'#f8e3b4'],[-32,50,'#ee8fa0'],[6,44,'#f8e3b4'],[36,54,'#ee8fa0']])gouache(c,oval(x,y,8,8,0,.05,9),k);for(let i=0;i<8;i++)gouache(c,oval(-56+i*16,74+Math.sin(i/7*Math.PI)*8,11,10,0,.1,9),i%2?'#fbf3e3':'#ee8fa0');for(let i=0;i<7;i++){const a=i/7*TAU;pen(c,[[0,-80],[Math.cos(a)*18,-80+Math.sin(a)*17]],6,i%2?GOLD:RED)}}],
  wtear:['感動眼淚',c=>ears(c,c=>{gouache(c,[[46,-40],[62,-8],[70,24],[60,50],[44,56],[28,48],[20,24],[30,-8]],'#8ec6e6',1.2,.6);pen(c,[[36,10],[34,30],[42,42]],5,'#fff')})]
 });
-/* ---------- 手寫小字 ---------- */
-const lines=(c,t,z,col,y=0,max=158)=>t.forEach((s,i)=>word(c,s,0,y+(i-(t.length-1)/2)*z*1.12,z,max,HW,col,400));
-const talk=(t,z,bg,col,flip)=>c=>{const d=flip?-1:1,p=[[-86,-44],[-44,-60],[44,-60],[86,-44],[94,-6],[84,34],[44,48],[-44,48],[-84,34],[-94,-6]];gouache(c,[[d*-50,34],[d*-14,40],[d*-36,66],[d*-66,88],[d*-56,62]],bg,.2,.5);gouache(c,p,bg,.2,.5);pen(c,p.map(([x,y])=>[x*.93,(y+6)*.9-6]).concat([[-86*.93,-38*.9-6]]),2.4,col);lines(c,t,z,col,-5)};
-const burstOf=(t,z,bg,col)=>c=>{gouache(c,Array.from({length:32},(_,i)=>{const a=i/32*TAU,r=i%2?.8:1.06;return[Math.cos(a)*94*r,Math.sin(a)*74*r]}),bg,.4,.7);lines(c,t,z,col,2,128)};
-const cloud=(t,z,bg,col)=>c=>{for(let i=0;i<11;i++){const a=i/11*TAU;gouache(c,oval(Math.cos(a)*62,-10+Math.sin(a)*34,28,25,0,.05),bg,.2,.4)}gouache(c,oval(0,-10,70,42,0,.02),bg,.2,.4);gouache(c,oval(-50,62,12,10,0,.05,10),bg);gouache(c,oval(-70,84,7,6,0,.05,9),bg);lines(c,t,z,col,-10)};
-const scrawl=(t,z,col,line)=>c=>{lines(c,t,z,col,-6,186);const y=-6+t.length*z*.56+8;pen(c,[[-78,y+4],[-30,y-3],[24,y+3],[80,y-4]],6,line)};
-Object.assign(STICK,{
- trich:['發大財',c=>{burstOf(['發大財'],44,RED,'#fbe6ae')(c);at(c,64,56,.34,.2,M.ingot)}],
- tnowork:['不想上班',cloud(['不想上班'],36,'#dfe8ee','#33476b')],
- tcute:['我最可愛',c=>{talk(['我最可愛'],38,'#f9ccd2','#a8324a')(c);at(c,74,-56,.26,.3,c=>M.heart(c,'#d8505a'))}],
- tbff:['好友認證',c=>{const p=oval(0,0,84,84,0,.01,20);pen(c,p.concat([p[0]]),8,RED,false);const q=oval(0,0,70,70,0,.01,20);pen(c,q.concat([q[0]]),3,RED,false);c.rotate(-.18);lines(c,['好友','認證'],46,RED,2,110)}],
- tbetter:['今年會更好',scrawl(['今年','會更好'],58,'#2f5a48',GOLD)],
- tgoat:['羊年行大運',c=>{tag(c,'羊年行大運',34,'#f8e3b4','#a93327');at(c,-80,-48,.32,-.2,STICK.goat[1])}],
- tate:['吃飽沒',talk(['吃飽沒？'],42,'#f8e3b4','#8a4a1c',1)],
- tcool:['水啦',burstOf(['水啦！'],50,'#8ec6d6','#1f4a5c')],
- tsleep:['早睡失敗',cloud(['早睡','失敗'],34,'#dcd3ea','#4b3a78')],
- tread:['已讀不回',talk(['已讀不回'],38,'#cfe6bd','#33562c')],
- tslim:['明天再減肥',scrawl(['明天','再減肥'],58,'#b5392a','#e58a98')],
- tpretty:['今天超美',c=>{scrawl(['今天','超美'],64,'#a8324a','#f0a860')(c);at(c,82,-52,.3,0,STICK.wspark[1])}],
- tlucky:['好運都給你',talk(['好運','都給你'],38,'#f6dfa4','#8c2a22',1)],
- tbye:['再見 2026',c=>tag(c,'再見 2026',38,'#f8ecd2','#33476b')],
- tlove:['LOVE',c=>{at(c,0,0,1.9,0,c=>gouache(c,heartAt(0,0,1),'#d8505a',.7));word(c,'LOVE',0,-10,48,130,HW,'#fff3ec',400)}],
- tbest:['BEST FRIENDS',talk(['BEST','FRIENDS'],33,'#bcd8e6','#234a66')]
-});
 const TRAYS={
  xmas:['聖誕',['hsantahat','hantler','xbeard','xnose','xmuff','xelfhat','xglass','xtreeb','xglobe','xsleigh','xnut','xangel','xelf','xcat','xshiba','xpolar','xbunny','xchimney','xtrain','xlog','xcup','xturkey','xlolly','xpoin','xgheart','xletter','hsantaface','hreindeer','hbear','hpenguin','santahatgoat','deergoat','hsnowman','hsanta','hgift','hgiftpink','hsock','hbell','hwreath','hmug','hmitten','hcandle','hlights','hxbow','hxstar','hginger','hpine','hholly','hcane','hflake','hhouse','hbauble','hxmas','hxmaszh','xhoho','xeve']],
  year:['新年',['ddf','ddfpink','ddfcut','ddfgoat','ddfsanta','ddftower','hyear','hlion','hgod','hgirl','hboy','tanggoat','liongoat','hcracker','hfu','hcoin','hingot','hknot','hdrum','hfish','htang','hcandy','hfacai','hdaji','hpingan','hword','hhny','hspring','henv','hlantern','hburst','horange','hblossom','hbranch','hpeony','hcloud','hheart','hstar']],
  tw:['台灣',['twbear','hboba','htaiwan','h101','hskylan','hwang','hxlb','hkabag','hslipper','hmagpie','hlurou','hmango','hfongli','hturtle','htemple','hdice','hfuqi','hhao']],
  goat:['小羊',['fgoat','fsmile','fbody','fflower','forange','fsanta','tanggoat','liongoat','hgoat','hgoat2','goat','godgoat','blackgoat','pinkgoat','bluegoat','orangegoat','hatgoat','santahatgoat','deergoat']],
- wear:['配件',['wshade','wheart','wround','wstar','w2027','wspark','wcat','wbunny','wbear','wcrown','wflower','wberet','wribbon','wblush','wwhisk','wstache','wdevil','whalo','wparty','wtear']],
- talk:['小字',['trich','tnowork','tcute','tbff','tbetter','tgoat','tate','tcool','tsleep','tread','tslim','tpretty','tlucky','tbye','tlove','tbest']]
+ wear:['配件',['wshade','wheart','wround','wstar','w2027','wspark','wcat','wbunny','wbear','wcrown','wflower','wberet','wribbon','wblush','wwhisk','wstache','wdevil','whalo','wparty','wtear']]
 };
 let tab='';
 /* 每個圖案先畫好幾張，之後直接蓋印，手機才不會慢 */
